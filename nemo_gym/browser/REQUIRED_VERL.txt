@@ -1,0 +1,9 @@
+# nemo_gym/browser — pinned_commit; the validated 60-step run used exactly this commit
+UPSTREAM=https://github.com/verl-project/verl.git
+MODE=pinned_commit
+COMMIT=30119a253087bff86c12d329d2d8dd43c589705f
+PIP_INSTALL=pip install verl@git+https://github.com/verl-project/verl.git@30119a253087bff86c12d329d2d8dd43c589705f
+GIT_SETUP=git clone https://github.com/verl-project/verl.git && cd verl && git checkout 30119a253087bff86c12d329d2d8dd43c589705f && git submodule update --init --recursive recipe
+RECIPE_FOLDER=nemo_gym/browser
+NOTES=Pinned rather than rolling because patches.py replaces AgentLoopOutput.as_dict wholesale; bumping COMMIT means re-checking that method against upstream. This recipe uses its own container (Dockerfile, vLLM 0.18.0) and does NOT share the vLLM 0.17.0 image or the verl pin of the parent nemo_gym recipe.
+REFRESH=Recompute: (cd verl && git rev-parse HEAD); (cd verl/recipe && git rev-parse HEAD); (cd verl/recipe && git log -1 --format=%H -- nemo_gym/browser)

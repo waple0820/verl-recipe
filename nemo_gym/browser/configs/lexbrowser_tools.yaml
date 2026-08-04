@@ -1,0 +1,7 @@
+# Tool schema for the browser agent loop.  verl imports `class_name`, and that
+# import is also what registers the `lexbrowser_tool_agent` agent loop.
+tools:
+  - class_name: agent_loop.BrowserTool
+    config:
+      type: native
+      max_concurrent_sessions: 8

@@ -172,6 +172,16 @@ to its environment via the ``agent_ref`` field.
 Note that some NeMo Gym environments such as SWE-RL launch containers and may require additional
 setup (e.g. Apptainer). See each environment's README in the NeMo Gym repo for details.
 
+Browser environment (sub-recipe)
+--------------------------------
+
+``browser/`` trains on **live web pages**: a NeMo Gym resources server owns real
+browser sessions, the policy drives them with tool calls, and an LLM judge scores
+the final page state.  It uses verl's own agent loop with async rollout rather
+than ``NeMoGymAgentLoopManager``, so it pins its own verl commit and ships its own
+container — see `browser/README.rst <browser/README.rst>`_ and
+`browser/REQUIRED_VERL.txt <browser/REQUIRED_VERL.txt>`_.
+
 Required ``verl`` version
 -------------------------
 
